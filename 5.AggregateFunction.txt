@@ -1,0 +1,141 @@
+// 1.cretae db --->use userDB
+// 2.create colletion --->db.createCollection("userDB_Students")
+// 3.insert-->db.userDB_Students.insertOne({name:"ram",age:22,city:"chennai",course:"uiux",marks:99})
+// 4.fetch all record--->db.userDB_Students.find()
+
+// 5.insertmany--->db.userDB_Students.insertMany([
+// {name:"loki",age:39,city:"chennai",course:"manager",marks:89},
+// {name:"lydia",age:19,city:"chennai",course:"aiux",marks:89},
+// {name:"dahrshu",age:9,city:"chennai",course:"aiux",marks:89}])
+// {
+//   acknowledged: true,
+//   insertedIds: {
+//     '0': ObjectId('6a1650484bb41525ea3cb16d'),
+//     '1': ObjectId('6a1650484bb41525ea3cb16e'),
+//     '2': ObjectId('6a1650484bb41525ea3cb16f')
+//   }
+// }
+
+// 6.to fetch single record using find -->db.userDB_Students.findOne({name:"lydia"})
+// 7.db.userDB_Students.find({city:"chennai"})
+// 8.db.userDB_Students.find({  _id: ObjectId('6a1650484bb41525ea3cb16f')})
+// 9.//find studenta withmarks greater than 80
+// db.userDB_Students.find({marks:{$gt:80}})
+// 10//find studenta withmarks greater than 80 and equal to 80
+// db.userDB_Students.find({marks:{$gte:80}})
+// 11.find studenta withmarks  lesser  than 70
+// db.userDB_Students.find({marks:{$lt:70}})
+// 12.db.userDB_Students.find({marks:{$lte:50}})
+// 13.find studenta with age  lesser  than 12
+// db.userDB_Students.find({age:{$lt:12}})
+// 13.//update marks with name
+// db.userDB_Students.updateOne({name:"ram"},{$set:{marks:99}})
+
+//  {
+//   acknowledged: true,
+//   insertedId: null,
+//   matchedCount: 1,
+//   modifiedCount: 1,
+//   upsertedCount: 0
+// }
+// 14.db.userDB_Students.updateMany({course:"aiux"},{$set:{status:"Completed"}})
+// //new field is added
+// {
+//   _id: ObjectId('6a1650484bb41525ea3cb16f'),
+//   name: 'dahrshu',
+//   age: 9,
+//   city: 'chennai',
+//   course: 'aiux',
+//   marks: 80,
+//   status: 'Completed'
+// }
+// //15.deleteone
+// db.userDB_Students.deleteOne({name:"dahrshu1"})
+
+// {
+//   acknowledged: true,
+//   deletedCount: 1
+// }
+
+// 16.db.userDB_Students.deleteMany({course:"manager"})
+// {
+//   acknowledged: true,
+//   deletedCount: 2
+// }
+
+// 17.show count of documents (no of row)
+// db.userDB_Students.countDocuments()/2
+
+// //18.sort ascending
+// db.userDB_Students.find().sort({marks:+1})
+// {
+//   _id: ObjectId('6a164e3f4bb41525ea3cb16c'),
+//   name: 'dahrshu',
+//   age: 9,
+//   city: 'madapakkam',
+//   course: 'aiux',
+//   marks: 69,
+//   status: 'Completed'
+// }
+// {
+//   _id: ObjectId('6a164dd04bb41525ea3cb16b'),
+//   name: 'ram',
+//   age: 22,
+//   city: 'chennai',
+//   course: 'uiux',
+//   marks: 99
+// }
+// 19.descending 
+// db.userDB_Students.find().sort({marks:-1})
+// {
+//   _id: ObjectId('6a164dd04bb41525ea3cb16b'),
+//   name: 'ram',
+//   age: 22,
+//   city: 'chennai',
+//   course: 'uiux',
+//   marks: 99
+// }{
+//   _id: ObjectId('6a164e3f4bb41525ea3cb16c'),
+//   name: 'dahrshu',
+//   age: 9,
+//   city: 'madapakkam',
+//   course: 'aiux',
+//   marks: 69,
+//   status: 'Completed'
+// }
+
+// 20.fetch first 2 record
+// db.userDB_Students.find().limit(2)
+// 21.db.userDB_Students.find().sort({marks:-1}).limit(1)
+// 22.drop createCollection
+// exx:academic record --db -user,task->createCollection
+// db.task.drop()-true //task is deleted permanently
+// show collections//only user
+
+// 23.drop database
+// db.dropDatabase() //delete permanently
+
+//-------------------------------------
+//--------shorts summary------------
+// //use  StudentData_DB
+// //db.createCollection("Student_Data_Table")
+// //db.Student_Data_Table.insertOne({name:"ramya",age:22,city:"chennai",course:"Ai Mern",marks:99})
+// //db.Student_Data_Table.insertMany([{name:"priya",age:19,city:"kohinoor",course:"python",marks:59},{name:"kamya",age:32,city:"madurai",course:"python",marks:89},{name:"arun",age:26,city:"guindy",course:"Ai robatics",marks:95},{name:"ravi",age:22,city:"coimbatore",course:"Data Analyst",marks:79},{name:"panyaa",age:28,city:"ooty",course:"Ai ml",marks:99},{name:"fathima",age:32,city:"paris",course:"Data scientist",marks:97}])
+
+// //db.Student_Data_Table.findOne({name:"fathima"})
+ 
+// //db.Student_Data_Table.find()
+// //db.Student_Data_Table.countDocuments()
+//  //db.Student_Data_Table.find({marks:{$gt:90}})
+//  //db.Student_Data_Table.find({marks:{$lt:80}})
+//  //db.Student_Data_Table.find({marks:{$gte:79}})
+//  //db.Student_Data_Table.find({age:{$gt:30}})
+//  //db.Student_Data_Table.find({course:"python"})
+//  //db.Student_Data_Table.find().limit(2)
+// //db.Student_Data_Table.find().sort({marks:-1}).limit(1)
+// // db.Student_Data_Table.updateOne({name:"fathima"},{$set:{marks:69}})
+// //db.Student_Data_Table.updateMany({course:"python"},{$set:{status:"completed"}})
+// //db.Student_Data_Table.deleteOne({name:"kamya"})
+// //db.Student_Data_Table.deleteMany({course:"python"})
+// //db.Student_Data_Table.drop()
+// //db.dropDatabase()
